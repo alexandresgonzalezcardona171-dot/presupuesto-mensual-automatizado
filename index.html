@@ -168,7 +168,8 @@ input[type=file]{color:var(--muted)}
 </div>
 
 <div class="bottomnav" id="bottomNav" style="display:none"><button class="active">🏠 Inicio</button><button onclick="showTab('finanzas',document.querySelectorAll('.tabs button')[0])">💰 Finanzas</button><button onclick="showTab('pagos',document.querySelectorAll('.tabs button')[1])">🧾 Pagos</button><button onclick="showTab('perso',document.querySelectorAll('.tabs button')[3])">🎨 Temas</button></div>
-// ===== FIX GOOGLE CALENDAR - ESTO FALTABA =====
+
+  // ===== FIX GOOGLE CALENDAR - ESTO FALTABA =====
 function saveGoogleId(){
   let id = document.getElementById('googleClientId').value.trim();
   console.log('Intentando guardar:', id);
