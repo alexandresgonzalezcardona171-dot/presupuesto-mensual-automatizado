@@ -93,6 +93,8 @@ input[type=file]{color:var(--muted)}
     <button onclick="showTab('deudas',this)">💳 Deudas</button>
     <button onclick="showTab('perso',this)">🎨 Personalización</button>
     <button onclick="showTab('backup',this)">💾 Backup</button>
+<button onclick="showTab('calendario',this)">📅 Calendario</button>
+<button onclick="showTab('google',this)">🔵 Google Calendar</button>
   </div>
 
   <div id="tab-finanzas" class="view active">
@@ -136,7 +138,27 @@ input[type=file]{color:var(--muted)}
     </div>
   </div>
 
-  <div id="tab-backup" class="view">
+  <div id="tab-calendario" class="view">
+  <div class="box"><h3>📅 Calendario Inteligente</h3><p>Crea eventos, pagos y recordatorios. Todo queda guardado en tu perfil.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
+      <button class="btn2" onclick="changeMonth(-1)">‹ Mes anterior</button><b id="calTitle" style="font-size:18px">Diciembre 2026</b><button class="btn2" onclick="changeMonth(1)">Mes siguiente ›</button>
+    </div>
+    <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px"></div>
+    <div class="form"><input id="evTitulo" placeholder="Ej: Pagar arriendo, Cita, Entrenamiento cliente"><input id="evFecha" type="date"><select id="evTipo"><option value="pago">🧾 Pago</option><option value="evento">📅 Evento</option><option value="recordatorio">⏰ Recordatorio</option><option value="personal">👤 Personal</option></select><select id="evAlarma"><option value="0">Avisar el mismo día</option><option value="1">1 día antes</option><option value="3">3 días antes</option><option value="5">5 días antes</option><option value="7">7 días antes</option><option value="15">15 días antes</option></select></div>
+    <button class="btn" style="margin-top:12px;width:100%" onclick="addEvent()">+ Crear evento / recordatorio</button>
+    <h3 style="margin-top:18px">🔔 Próximos compromisos</h3><div id="eventList" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div id="tab-google" class="view">
+  <div class="box"><h3>🔵 Google Calendar - Conexión Real</h3><p>Conecta tu cuenta de Google para ver tus eventos de Google aquí y enviar tus pagos allá.</p>
+    <div style="background:#FFF8E1;color:#5D4037;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.5">⚠️ <b>Para que funcione de verdad</b> necesitas tu Client ID de Google Cloud (gratis). Abajo te explico cómo sacarlo en 5 minutos. Sin eso, el botón no va a conectar, y no te quiero mentir con una conexión falsa.</div>
+    <div class="form"><input id="googleClientId" placeholder="Pega aquí tu Google Client ID (ej: 123...apps.googleusercontent.com)"><button class="btn2" onclick="saveGoogleId()">Guardar ID</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="connectGoogle()">🔗 Conectar con Google</button><button class="btn2" onclick="syncToGoogle()">⬆ Enviar mis pagos a Google Calendar</button><button class="btn2" onclick="disconnectGoogle()">Desconectar</button></div>
+    <p id="googleStatus" style="margin-top:12px">Estado: No conectado</p>
+    <div id="googleEvents" style="margin-top:10px"></div>
+  </div>
+</div><div id="tab-backup" class="view">
     <div class="box"><h3>💾 Copia de seguridad</h3><p>Exporta todo tu perfil, impórtalo en otro celular o computador</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="exportData()">⬇ Exportar backup JSON</button><label class="btn2" style="cursor:pointer">⬆ Importar backup<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"></label><button class="btn2" onclick="if(confirm('¿Borrar TODO tu perfil?')){clearProfile()}">🗑 Borrar datos del perfil</button></div>
       <p style="margin-top:12px">El backup incluye: perfil, movimientos, pagos, deudas y tu tema. No incluye contraseñas.</p>
@@ -153,7 +175,60 @@ let currentProfile = null;
 async function hash(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function save(){localStorage.setItem('PLM_DB',JSON.stringify(DB))}
 function fmt(n){return (n||0).toLocaleString('es-CO')}
-function renderProfiles(){
+// ===== MODULO 2 - CALENDARIO =====
+let calDate = new Date(2026, 11, 1);
+function changeMonth(d){ calDate.setMonth(calDate.getMonth()+d); renderCalendar(); }
+function addEvent(){
+  let t=document.getElementById('evTitulo').value.trim(), f=document.getElementById('evFecha').value, tipo=document.getElementById('evTipo').value, alarma=document.getElementById('evAlarma').value;
+  if(!t||!f) return alert('Escribe título y fecha');
+  if(!currentProfile.eventos) currentProfile.eventos=[];
+  currentProfile.eventos.push({id:Date.now(),titulo:t,fecha:f,tipo,alarma:parseInt(alarma),creado:new Date().toISOString()});
+  save(); document.getElementById('evTitulo').value=''; renderCalendar(); renderEvents(); checkReminders();
+  alert('Evento creado. Te avisaré '+alarma+' días antes.');
+}
+function delEvent(id){ if(!confirm('¿Eliminar este evento?')) return; currentProfile.eventos=currentProfile.eventos.filter(e=>e.id!==id); save(); renderCalendar(); renderEvents(); }
+function renderCalendar(){
+  let y=calDate.getFullYear(), m=calDate.getMonth();
+  let monthNames=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('calTitle').textContent=monthNames[m]+' '+y;
+  let first=new Date(y,m,1).getDay(); first=first===0?6:first-1;
+  let days=new Date(y,m+1,0).getDate();
+  let html=['L','M','M','J','V','S','D'].map(d=>`<div style="text-align:center;color:var(--muted);font-size:12px;font-weight:700">${d}</div>`).join('');
+  for(let i=0;i<first;i++) html+='<div></div>';
+  let today=new Date().toISOString().slice(0,10);
+  for(let d=1;d<=days;d++){
+    let dateStr=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    let evs=(currentProfile.eventos||[]).filter(e=>e.fecha===dateStr);
+    let isToday=dateStr===today;
+    html+=`<div onclick="document.getElementById('evFecha').value='${dateStr}'" style="background:${isToday?'var(--pri)':'var(--bg)'};color:${isToday?'#04150D':'var(--text)'};border:1px solid var(--line);border-radius:12px;padding:8px;min-height:52px;cursor:pointer"><b>${d}</b>${evs.map(e=>`<div style="font-size:10px;margin-top:3px;background:${e.tipo==='pago'?'#FF9F43':e.tipo==='recordatorio'?'#FF5C5C':'var(--card2)'};color:#fff;padding:2px 5px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e.titulo}</div>`).join('')}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+function renderEvents(){
+  let evs=(currentProfile.eventos||[]).slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  if(!evs.length){document.getElementById('eventList').innerHTML='<p style="color:var(--muted)">Sin eventos. Crea el primero arriba.</p>'; return}
+  document.getElementById('eventList').innerHTML=evs.map(e=>{
+    let diff=Math.ceil((new Date(e.fecha)-new Date())/(1000*60*60*24));
+    let txt=diff===0?'🔴 HOY':diff===1?'🟡 Mañana':diff>0?`En ${diff} días`:`Hace ${Math.abs(diff)} días`;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:12px;margin-bottom:8px"><div><b>${e.titulo}</b><div style="color:var(--muted);font-size:12px">${e.fecha} • ${e.tipo} • Avisar ${e.alarma} días antes • ${txt}</div></div><button class="btn-danger" onclick="delEvent(${e.id})">Eliminar</button></div>`
+  }).join('');
+}
+function checkReminders(){
+  if(!('Notification' in window)) return;
+  if(Notification.permission==='default') Notification.requestPermission();
+  let evs=currentProfile.eventos||[];
+  evs.forEach(e=>{
+    let diff=Math.ceil((new Date(e.fecha)-new Date())/(1000*60*60*24));
+    if(diff===e.alarma || (e.alarma===0 && diff===0)){
+      if(Notification.permission==='granted') new Notification('⏰ Recordatorio - Life Manager', {body: `${e.titulo} - ${e.fecha}`});
+    }
+  });
+}
+// Inicializar eventos si no existen
+if(currentProfile && !currentProfile.eventos) currentProfile.eventos=[];
+  function renderProfiles(){
+    // Arrancar calendario al entrar
+setTimeout(()=>{ if(currentProfile){ renderCalendar(); renderEvents(); checkReminders(); setInterval(checkReminders, 1000*60*60); } }, 500);
   let el=document.getElementById('profileList'); if(!DB.profiles.length){el.innerHTML='<p style="color:var(--muted)">Aún no hay perfiles. Crea el tuyo abajo.</p>';return}
   el.innerHTML=DB.profiles.map((p,i)=>`<div class="profile" onclick="loginPrompt(${i})"><div class="avatar">${p.name.charAt(0).toUpperCase()}</div><b>${p.name}</b><div style="color:var(--muted);font-size:12px">${p.email}</div><div style="margin-top:8px;font-size:12px;color:var(--pri)">Entrar →</div></div>`).join('');
 }
