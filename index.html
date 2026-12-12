@@ -363,10 +363,56 @@ function disconnectGoogle(){
   alert('Desconectado');
 }
 
-function syncToGoogle(){
+// ===== MODULO 3A - ENVIAR PAGOS A GOOGLE CALENDAR =====
+async function syncToGoogle(){
   let token = localStorage.getItem('PLM_GOOGLE_TOKEN');
   if(!token) return alert('Primero dale a Conectar con Google');
-  alert('Función de enviar pagos: Ya estás conectado. En el Módulo 3 te activo el envío automático. Por ahora la conexión ya funciona.');
+  if(!currentProfile.pagos || !currentProfile.pagos.length) return alert('No tienes pagos en la pestaña Pagos. Crea uno primero: Ej: Arriendo');
+  
+  let pendientes = currentProfile.pagos.filter(p=>p.estado==='pendiente');
+  if(!pendientes.length) return alert('Todos tus pagos ya están pagados. Crea uno pendiente para enviarlo.');
+
+  document.getElementById('googleStatus').textContent = 'Estado: Enviando ' + pendientes.length + ' pagos a Google...';
+  
+  let enviados = 0, errores = 0;
+  for(let p of pendientes){
+    // Si no tiene fecha, usamos mañana
+    let fecha = p.vence || new Date(Date.now()+86400000).toISOString().slice(0,10);
+    let event = {
+      summary: '🧾 PAGO: ' + p.nombre + ' - $' + p.monto.toLocaleString('es-CO'),
+      description: 'Creado desde Personal Life Manager Pro\nPerfil: ' + currentProfile.name + '\nValor: $' + p.monto.toLocaleString('es-CO') + '\nEstado: Pendiente',
+      start: { date: fecha, timeZone: 'America/Bogota' },
+      end: { date: fecha, timeZone: 'America/Bogota' },
+      reminders: { useDefault: false, overrides: [{method:'popup', minutes: 1440}, {method:'popup', minutes: 60}] }
+    };
+    try{
+      let res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(event)
+      });
+      if(res.ok) enviados++; else errores++;
+    }catch(e){ errores++; }
+  }
+  document.getElementById('googleStatus').textContent = 'Estado: ✅ ' + enviados + ' pagos enviados a Google';
+  alert('✅ Listo! ' + enviados + ' pagos enviados a tu Google Calendar.\nRevisa tu Google Calendar, ya deben aparecer con alarma 1 día antes y 1 hora antes.' + (errores? '\n'+errores+' fallaron, tu token expiró, vuelve a conectar.':''));
+  listGoogleEvents(token);
+}
+
+// Enviar un solo evento del calendario local a Google
+async function sendEventToGoogle(ev){
+  let token = localStorage.getItem('PLM_GOOGLE_TOKEN');
+  if(!token) return alert('Conecta Google primero');
+  let event = {
+    summary: ev.titulo,
+    description: 'Desde Life Manager Pro - Tipo: ' + ev.tipo,
+    start: { date: ev.fecha, timeZone: 'America/Bogota' },
+    end: { date: ev.fecha, timeZone: 'America/Bogota' },
+    reminders: { useDefault: false, overrides: [{method:'popup', minutes: ev.alarma * 1440}] }
+  };
+  let res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', { method:'POST', headers:{Authorization:'Bearer '+token, 'Content-Type':'application/json'}, body: JSON.stringify(event) });
+  if(res.ok) alert('✅ Evento enviado a Google: ' + ev.titulo);
+  else alert('Error al enviar. Vuelve a conectar con Google.');
 }
 
 async function listGoogleEvents(token){
