@@ -3,178 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Presupuesto de Alex - Resumen</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<title>Personal Life Manager Pro</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10D48E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life Manager">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0B0F0E;--card:#151B19;--card2:#1A221F;--line:#23302B;--text:#F2F5F3;--muted:#9BA9A3;--green:#10D48E;--green2:#00B87A;--orange:#FF9F43;--red:#FF5C5C;--blue:#4D8DFF}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
-.sidebar{width:260px;background:#0A0E0D;border-right:1px solid var(--line);padding:24px 16px;position:fixed;height:100vh;display:flex;flex-direction:column}
-.logo{font-family:'Playfair Display',serif;font-size:22px;line-height:1.1;padding:0 10px}
-.logo span{color:var(--green);display:block;font-size:11px;font-family:'Inter';letter-spacing:.15em;text-transform:uppercase;margin-top:6px;font-weight:600}
-.nav{margin-top:28px;display:flex;flex-direction:column;gap:4px}
-.nav button{background:none;border:none;color:var(--muted);text-align:left;padding:12px 14px;border-radius:12px;font-size:14.5px;cursor:pointer;display:flex;gap:12px;align-items:center;font-family:'Inter';font-weight:500}
-.nav button.active{background:#14382B;color:var(--green);font-weight:700}
-.nav button:hover{background:#141D1A;color:#fff}
-.user{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#10D48E,#0A7A5A);display:grid;place-items:center;font-weight:800}
-.main{margin-left:260px;flex:1;padding:28px 32px;max-width:1200px;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.top h1{font-family:'Playfair Display',serif;font-size:34px}
-.pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
-.pill button{background:#222E29;border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer}
-.btn-hoy{background:var(--green);color:#04150D;border:none;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer}
-.hero{background:linear-gradient(135deg,#122B22,#0F1F1A 55%,#0A2E22);border:1px solid #1F3A2F;border-radius:20px;padding:26px;display:flex;justify-content:space-between;align-items:center;margin-top:22px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(16,212,142,.35),transparent 70%)}
-.hero small{color:var(--muted)}
-.hero .big{font-size:56px;font-weight:800;letter-spacing:-2px;margin-top:4px}
-.hero .big span{color:var(--green)}
-.hero-right{text-align:right}
-.hero-right .ahorro{font-size:24px;font-weight:700}
-.badge{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.card label{color:var(--muted);font-size:13.5px}
-.card .val{font-size:28px;font-weight:800;margin:8px 0 4px}
-.card p{color:var(--muted);font-size:12.5px}
-.green{color:var(--green)}.orange{color:var(--orange)}
-.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
-.chart-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.chart-box h3{font-size:18px}
-.chart-box p{color:var(--muted);font-size:13px;margin-top:4px}
-.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
-.bars{display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:18px;justify-content:space-between}
-.bar-wrap{flex:1;text-align:center}
-.bar{border-radius:8px 8px 3px 3px;margin:0 auto}
-.bar-wrap span{font-size:11px;color:var(--muted);display:block;margin-top:6px}
-.donut{width:120px;height:120px;border-radius:50%;background:conic-gradient(#10D48E 0 0%,#FF9F43 0 0%,#222E29 0 100%);margin:18px auto;display:grid;place-items:center;position:relative}
-.donut:after{content:"";width:78px;height:78px;background:var(--card);border-radius:50%;position:absolute}
-.donut b{z-index:2;font-size:18px}
-.legend{font-size:13px;color:var(--muted);line-height:2}
-.form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.form input,.form select{flex:1;min-width:130px;background:#0E1513;border:1px solid var(--line);color:#fff;padding:12px;border-radius:12px;outline:none}
-.btn{background:var(--green);border:none;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;color:#04150D}
-.btn2{background:#222E29;color:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+:root{--bg:#0B0F0E;--card:#151B19;--card2:#1A221F;--line:#23302B;--text:#F2F5F3;--muted:#9BA9A3;--pri:#10D48E;--pri2:#00B87A;--accent:#FF9F43;--red:#FF5C5C;--font:'Inter',sans-serif}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+body[data-theme="midnight"]{--bg:#070D1A;--card:#0F1A2E;--card2:#122036;--line:#1E2F4A;--pri:#4D8DFF;--pri2:#2B6BFF;--accent:#FFB020}
+body[data-theme="titanium"]{--bg:#101114;--card:#1A1B1E;--card2:#202125;--line:#2E2F33;--pri:#C0C5CE;--pri2:#8E949E;--accent:#E8E8E8}
+body[data-theme="white"]{--bg:#F6F7F5;--card:#FFFFFF;--card2:#F0F2EF;--line:#E2E5E1;--text:#111815;--muted:#6B7A72;--pri:#0A8A5A;--pri2:#066A44}
+body[data-theme="purple"]{--bg:#0D0714;--card:#1A0F2A;--card2:#211236;--line:#331E4D;--pri:#B04DFF;--pri2:#8A2BFF;--accent:#FF4D9E}
+body[data-theme="gold"]{--bg:#0F0C06;--card:#1A150A;--card2:#221C0D;--line:#3A2F15;--pri:#D4AF37;--pri2:#B8962A;--accent:#FFD700}
+body[data-theme="black"]{--bg:#050505;--card:#0E0E0E;--card2:#161616;--line:#222;--pri:#FFFFFF;--pri2:#CCCCCC;--accent:#D4AF37}
+.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-weight:900;line-height:1;font-size:18px}.logo span{color:var(--pri);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.btn{background:var(--pri);color:#04150D;border:none;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer}
+.btn2{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:11px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+.btn-danger{background:#2A1515;color:#FF8A8A;border:1px solid #4A2222;padding:8px 12px;border-radius:10px;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 90px}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 22%, var(--card)),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero small{color:var(--muted)}.big{font-size:46px;font-weight:900;letter-spacing:-1.5px}.big span{color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card label{color:var(--muted);font-size:13px}.card .v{font-size:24px;font-weight:800;margin-top:6px}
+.card p{color:var(--muted);font-size:12px;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
+.tabs button{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.tabs button.active{background:var(--pri);color:#04150D;border-color:var(--pri)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.box h3{font-size:18px}.box p{color:var(--muted);font-size:13px;margin-top:4px}
+.form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.form input,.form select{flex:1;min-width:140px;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;outline:none}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
 th{text-align:left;color:var(--muted);font-weight:500;padding:10px;border-bottom:1px solid var(--line)}
-td{padding:12px 10px;border-bottom:1px solid #1A241F}
-.progress{height:10px;background:#222E29;border-radius:999px;overflow:hidden;margin-top:10px}
-.progress i{display:block;height:100%;background:var(--green);width:0%;transition:.4s}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.progress{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:var(--pri);width:0%;transition:.4s}
 .view{display:none}.view.active{display:block}
-@media(max-width:900px){.sidebar{display:none}.main{margin-left:0;padding:18px}.grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.profile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;cursor:pointer}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#04150D;display:grid;place-items:center;font-weight:900;font-size:22px;margin:0 auto 10px}
+.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.theme{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:center;font-size:13px;font-weight:700}
+.theme.sel{border-color:var(--pri)}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px;z-index:20}
+.bottomnav button{background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer}.bottomnav button.active{color:var(--pri);font-weight:800}
+input[type=file]{color:var(--muted)}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.profiles{grid-template-columns:1fr}.theme-grid{grid-template-columns:1fr 1fr}.big{font-size:36px}}
 </style>
 </head>
-<body>
+<body data-theme="emerald">
 
-<div class="sidebar">
-  <div class="logo">Presupuesto de<br>Alex <span>Alex • Diciembre 2026</span></div>
-  <div class="nav">
-    <button class="active" onclick="show('resumen',this)">📊 Resumen</button>
-    <button onclick="show('mov',this)">💸 Movimientos</button>
-    <button onclick="show('cal',this)">📅 Calendario</button>
-    <button onclick="show('pre',this)">🎯 Presupuesto</button>
-    <button onclick="show('obj',this)">🏆 Objetivos</button>
-    <button onclick="show('deu',this)">💳 Deudas</button>
-    <button onclick="show('ana',this)">📈 Análisis</button>
-    <button onclick="show('aju',this)">⚙️ Ajustes</button>
+<div class="top"><div class="logo">PERSONAL LIFE<br>MANAGER <span>PRO • ALEX</span></div><div id="topActions"></div></div>
+
+<div class="wrap">
+<!-- LOGIN / PERFILES -->
+<div id="authView">
+  <h1 style="font-size:32px;line-height:1.05">Bienvenido,<br>gestiona tu vida.</h1>
+  <p style="color:var(--muted);margin-top:8px">Elige tu perfil. Cada perfil tiene sus finanzas separadas.</p>
+  <div class="profiles" id="profileList"></div>
+  <div class="box"><h3>➕ Crear nuevo perfil</h3><p>Nombre, email y contraseña. En Módulo 1.2 esto se conecta a Supabase Auth real.</p>
+    <div class="form"><input id="newName" placeholder="Nombre completo *"><input id="newEmail" placeholder="Email *"><input id="newPass" type="password" placeholder="Contraseña *"><input id="newSecret" placeholder="Pregunta secreta: ¿Nombre de tu mascota? (para recuperar)"></div>
+    <button class="btn" style="margin-top:12px;width:100%" onclick="createProfile()">Crear perfil y entrar</button>
+    <p style="margin-top:10px">¿Ya tienes cuenta? Elige tu perfil arriba y escribe tu contraseña.</p>
   </div>
-  <div class="user"><div class="avatar">A</div><div><b>Alex Cardona</b><div style="color:var(--muted);font-size:12px">Entrenador Personal • Medellín</div></div></div>
 </div>
 
-<div class="main">
-  <div class="top"><h1>Resumen</h1><div style="display:flex;gap:8px;align-items:center"><div class="pill"><button onclick="cambiarMes(-1)">‹</button><b>Diciembre De 2026</b><button onclick="cambiarMes(1)">›</button></div><div class="pill">diciembre de 2026 ▾</div><button class="btn-hoy" onclick="hoy()">Hoy</button></div></div>
+<!-- APP -->
+<div id="appView" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h1 id="welcome" style="font-size:28px">Hola, Alex</h1><p id="welcomeSub" style="color:var(--muted);font-size:13px">Diciembre 2026 • Medellín</p></div><button class="btn2" onclick="logout()">Cerrar sesión</button></div>
 
-  <!-- RESUMEN -->
-  <div id="resumen" class="view active">
-    <div class="hero">
-      <div><small>Balance disponible • ingresos recibidos - gastos pagados</small><div class="big"><span>$</span><span id="balance">0</span></div><div class="badge" id="estadoBalance">Sin movimientos todavía</div></div>
-      <div class="hero-right"><small>Ahorro del periodo</small><div class="ahorro" id="ahorro">—</div><div class="badge" id="ahorroTxt">Sin ingresos recibidos</div></div>
+  <div class="hero"><div><small>Balance disponible</small><div class="big">$<span id="balance">0</span></div><div style="margin-top:8px"><span id="estado" style="background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px">Sin movimientos</span></div></div><div style="text-align:right"><small>Ahorro del mes</small><div style="font-size:24px;font-weight:800" id="ahorro">—</div><small id="ahorroTxt">Sin ingresos</small><div class="progress" style="width:180px"><i id="progAhorro"></i></div></div></div>
+
+  <div class="grid">
+    <div class="card"><label>Ingresos mes</label><div class="v" style="color:var(--pri)">$<span id="ing">0</span></div><p id="ingCount">0 registros</p></div>
+    <div class="card"><label>Gastos mes</label><div class="v">$<span id="gas">0</span></div><p id="gasCount">0 registros</p></div>
+    <div class="card"><label>Pagos pendientes</label><div class="v" style="color:var(--accent)">$<span id="pagPen">0</span></div><p id="pagPenCount">0 pendientes</p></div>
+    <div class="card"><label>Deudas pendientes</label><div class="v" style="color:var(--red)">$<span id="deuPen">0</span></div><p id="deuPenCount">0 deudas</p></div>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('finanzas',this)">💰 Finanzas</button>
+    <button onclick="showTab('pagos',this)">🧾 Pagos</button>
+    <button onclick="showTab('deudas',this)">💳 Deudas</button>
+    <button onclick="showTab('perso',this)">🎨 Personalización</button>
+    <button onclick="showTab('backup',this)">💾 Backup</button>
+  </div>
+
+  <div id="tab-finanzas" class="view active">
+    <div class="box"><h3>⚡ Registrar movimiento</h3><p>Todo se actualiza automáticamente</p>
+      <div class="form"><select id="tipo"><option value="ingreso">🟢 Ingreso</option><option value="gasto">🔴 Gasto</option></select><input id="desc" placeholder="Ej: Pago cliente, Arriendo, Mercado"><input id="monto" type="number" placeholder="Monto $"><select id="cat"><option>Servicios</option><option>Alimentación</option><option>Vivienda</option><option>Transporte</option><option>Entrenamiento</option><option>Salud</option><option>Ocio</option><option>Otros</option></select><input id="fecha" type="date"></div>
+      <button class="btn" style="margin-top:12px;width:100%" onclick="addMov()">+ Agregar movimiento</button>
+      <table><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th style="text-align:right">Monto</th><th></th></tr></thead><tbody id="tablaMov"></tbody></table>
     </div>
+    <div class="box"><h3>📊 Gastos por categoría</h3><p id="catLegend">Sin gastos todavía</p><div id="catBars" style="margin-top:12px"></div></div>
+  </div>
 
-    <div class="grid">
-      <div class="card"><label>Ingresos recibidos</label><div class="val green">$<span id="ing">0</span></div><p>vs mes anterior: <span id="ingVs">sin cambio</span></p></div>
-      <div class="card"><label>Gastos pagados</label><div class="val">$<span id="gas">0</span></div><p>vs mes anterior: <span id="gasVs">sin cambio</span></p></div>
-      <div class="card"><label>Ingresos pendientes</label><div class="val">$<span id="ingPen">0</span></div><p>No suman al balance</p></div>
-      <div class="card"><label>Gastos pendientes</label><div class="val orange">$<span id="gasPen">0</span></div><p>Obligaciones futuras</p></div>
-      <div class="card"><label>Presupuesto mensual</label><div class="val" id="presuVal">Sin definir</div><p>Defínelo en Presupuesto</p></div>
-      <div class="card"><label>Presupuesto utilizado</label><div class="val" id="presuUsado">—</div><p id="presuTxt">Sin presupuesto no hay porcentaje</p><div class="progress"><i id="prog"></i></div></div>
+  <div id="tab-pagos" class="view">
+    <div class="box"><h3>🧾 Pagos / Compromisos</h3><p>Arriendo, servicios, suscripciones</p>
+      <div class="form"><input id="pagoNombre" placeholder="Nombre: Arriendo, Luz, Netflix"><input id="pagoMonto" type="number" placeholder="Valor $"><input id="pagoVence" type="date"><select id="pagoEstado"><option value="pendiente">Pendiente</option><option value="pagado">Pagado</option></select></div>
+      <button class="btn" style="margin-top:12px;width:100%" onclick="addPago()">+ Agregar pago</button>
+      <table><thead><tr><th>Pago</th><th>Vence</th><th>Estado</th><th style="text-align:right">Valor</th><th></th></tr></thead><tbody id="tablaPagos"></tbody></table>
     </div>
+  </div>
 
-    <div class="grid2">
-      <div class="chart-box"><h3>Ingresos frente a gastos</h3><p>Recibidos y pagados, últimos 6 periodos</p><div class="bars" id="bars"></div><div class="empty" id="emptyBars">Aún no hay movimientos. Registra tu primer ingreso o gasto abajo.</div></div>
-      <div class="chart-box"><h3>Gastos por categoría</h3><p>Pagados y pendientes del periodo</p><div class="donut"><b id="donutVal">$0</b></div><div class="legend" id="legend">• Sin gastos en este periodo.</div></div>
+  <div id="tab-deudas" class="view">
+    <div class="box"><h3>💳 Deudas</h3><p>Acreedor, saldo y % pagado</p>
+      <div class="form"><input id="deudaAcreedor" placeholder="Acreedor: Banco, Persona"><input id="deudaTotal" type="number" placeholder="Valor inicial $"><input id="deudaSaldo" type="number" placeholder="Saldo pendiente $"></div>
+      <button class="btn" style="margin-top:12px;width:100%" onclick="addDeuda()">+ Agregar deuda</button>
+      <table><thead><tr><th>Acreedor</th><th>Saldo</th><th>% Pagado</th><th></th></tr></thead><tbody id="tablaDeudas"></tbody></table>
     </div>
+  </div>
 
-    <div class="grid2">
-      <div class="chart-box"><h3>Evolución del balance</h3><p>Balance neto por periodo</p><div class="empty">Se mostrará cuando existan movimientos.</div><div class="bars" id="evol"></div></div>
-      <div class="chart-box"><h3>Evolución del ahorro acumulado</h3><p>Suma acumulada del balance neto</p><div class="empty">Se mostrará cuando existan movimientos.</div><div class="bars" id="ahorroEvol"></div></div>
-    </div>
-
-    <div class="chart-box" style="margin-top:16px"><h3>⚡ Registrar movimiento rápido</h3><p>Agrega y todo se actualiza al instante</p>
-      <div class="form">
-        <select id="tipo"><option value="ingreso">🟢 Ingreso</option><option value="gasto">🔴 Gasto</option></select>
-        <input id="desc" placeholder="Ej: Pago cliente, Mercado, Arriendo...">
-        <input id="monto" type="number" placeholder="Monto $">
-        <select id="cat"><option>Servicios</option><option>Alimentación</option><option>Vivienda</option><option>Transporte</option><option>Entrenamiento</option><option>Otros</option></select>
-        <button class="btn" onclick="agregar()">+ Agregar</button>
+  <div id="tab-perso" class="view">
+    <div class="box"><h3>🎨 Personalización - 7 Temas Premium</h3><p>Elige uno, se guarda para tu perfil</p>
+      <div class="theme-grid">
+        <div class="theme" onclick="setTheme('black',this)">⬛ Black Luxury</div>
+        <div class="theme sel" onclick="setTheme('emerald',this)">💚 Emerald Premium</div>
+        <div class="theme" onclick="setTheme('midnight',this)">🌌 Midnight Blue</div>
+        <div class="theme" onclick="setTheme('titanium',this)">⚙️ Titanium</div>
+        <div class="theme" onclick="setTheme('white',this)">🤍 White Minimal</div>
+        <div class="theme" onclick="setTheme('purple',this)">💜 Purple Neon</div>
+        <div class="theme" onclick="setTheme('gold',this)">🏆 Gold Executive</div>
       </div>
-      <table><thead><tr><th>Descripción</th><th>Categoría</th><th>Tipo</th><th style="text-align:right">Monto</th></tr></thead><tbody id="tabla"></tbody></table>
+      <div class="form" style="margin-top:16px"><select id="fontSel" onchange="setFont()"><option value="'Inter',sans-serif">Tipografía: Inter (Moderna)</option><option value="'Playfair Display',serif">Playfair Display (Elegante)</option><option value="'Space Grotesk',sans-serif">Space Grotesk (Tech)</option></select><select id="sizeSel" onchange="setSize()"><option value="16px">Texto: Normal</option><option value="18px">Texto: Grande</option><option value="14px">Texto: Compacto</option></select></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" onclick="toggleEffects()">✨ Activar / Desactivar efectos</button><button class="btn2" onclick="resetTheme()">↺ Restaurar configuración</button></div>
     </div>
   </div>
 
-  <!-- OTRAS VISTAS -->
-  <div id="mov" class="view"><div class="chart-box"><h3>Movimientos</h3><p>Todos tus ingresos y gastos. Usa el formulario del Resumen para agregar.</p><div id="movList" class="empty">Sin movimientos todavía.</div></div></div>
-  <div id="cal" class="view"><div class="chart-box"><h3>Calendario - Diciembre 2026</h3><p>Próximos pagos y cobros programados</p><div class="empty">No tienes eventos este mes. Agrega un gasto pendiente desde Movimientos.</div></div></div>
-  <div id="pre" class="view"><div class="chart-box"><h3>Presupuesto mensual</h3><p>Define tu límite para controlar tu gasto</p><div class="form"><input id="presuInput" type="number" placeholder="Ej: 2500000"><button class="btn" onclick="setPresu()">Guardar presupuesto</button></div><div class="progress" style="margin-top:16px"><i id="prog2"></i></div><p id="preInfo" style="margin-top:10px;color:var(--muted)">Sin presupuesto definido.</p></div></div>
-  <div id="obj" class="view"><div class="chart-box"><h3>Objetivos</h3><p>Ej: Fondo de emergencia, Moto, Viaje</p><div class="form"><input placeholder="Nombre del objetivo"><input type="number" placeholder="Meta $"><button class="btn2">Crear objetivo</button></div></div></div>
-  <div id="deu" class="view"><div class="chart-box"><h3>Deudas</h3><p>Registra deudas para ver tu balance real</p><div class="empty">Sin deudas registradas. ¡Excelente!</div></div></div>
-  <div id="ana" class="view"><div class="chart-box"><h3>Análisis</h3><p>Cuando agregues datos, aquí verás tu mes más caro, tu categoría #1 y tu promedio diario.</p><div class="empty" id="analisisTxt">Agrega movimientos para ver tu análisis.</div></div></div>
-  <div id="aju" class="view"><div class="chart-box"><h3>Ajustes</h3><p>Moneda: COP $ • Tema: Oscuro Premium • Notificaciones: Activas</p><button class="btn2" onclick="localStorage.clear();location.reload()">Borrar todo y empezar de cero</button></div></div>
-
+  <div id="tab-backup" class="view">
+    <div class="box"><h3>💾 Copia de seguridad</h3><p>Exporta todo tu perfil, impórtalo en otro celular o computador</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="exportData()">⬇ Exportar backup JSON</button><label class="btn2" style="cursor:pointer">⬆ Importar backup<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"></label><button class="btn2" onclick="if(confirm('¿Borrar TODO tu perfil?')){clearProfile()}">🗑 Borrar datos del perfil</button></div>
+      <p style="margin-top:12px">El backup incluye: perfil, movimientos, pagos, deudas y tu tema. No incluye contraseñas.</p>
+    </div>
+  </div>
 </div>
+</div>
+
+<div class="bottomnav" id="bottomNav" style="display:none"><button class="active">🏠 Inicio</button><button onclick="showTab('finanzas',document.querySelectorAll('.tabs button')[0])">💰 Finanzas</button><button onclick="showTab('pagos',document.querySelectorAll('.tabs button')[1])">🧾 Pagos</button><button onclick="showTab('perso',document.querySelectorAll('.tabs button')[3])">🎨 Temas</button></div>
 
 <script>
-let datos = JSON.parse(localStorage.getItem('alexPresu')||'[]');
-let presupuesto = parseInt(localStorage.getItem('alexPresuMonto')||'0');
-let meses=['Jul','Ago','Sep','Oct','Nov','Dic'];
-function fmt(n){return n.toLocaleString('es-CO')}
-function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-function agregar(){
-  let tipo=document.getElementById('tipo').value, desc=document.getElementById('desc').value||'Sin descripción', monto=parseInt(document.getElementById('monto').value||0), cat=document.getElementById('cat').value;
-  if(!monto) return alert('Escribe un monto');
-  datos.push({tipo,desc,monto,cat,fecha:new Date().toLocaleDateString()});
-  localStorage.setItem('alexPresu',JSON.stringify(datos));
-  document.getElementById('desc').value='';document.getElementById('monto').value='';
-  render();
+let DB = JSON.parse(localStorage.getItem('PLM_DB')||'{"profiles":[],"current":null}');
+let currentProfile = null;
+async function hash(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function save(){localStorage.setItem('PLM_DB',JSON.stringify(DB))}
+function fmt(n){return (n||0).toLocaleString('es-CO')}
+function renderProfiles(){
+  let el=document.getElementById('profileList'); if(!DB.profiles.length){el.innerHTML='<p style="color:var(--muted)">Aún no hay perfiles. Crea el tuyo abajo.</p>';return}
+  el.innerHTML=DB.profiles.map((p,i)=>`<div class="profile" onclick="loginPrompt(${i})"><div class="avatar">${p.name.charAt(0).toUpperCase()}</div><b>${p.name}</b><div style="color:var(--muted);font-size:12px">${p.email}</div><div style="margin-top:8px;font-size:12px;color:var(--pri)">Entrar →</div></div>`).join('');
 }
-function setPresu(){presupuesto=parseInt(document.getElementById('presuInput').value||0);localStorage.setItem('alexPresuMonto',presupuesto);render();alert('Presupuesto guardado: $'+fmt(presupuesto))}
-function cambiarMes(d){alert('Cambiando de mes... (demo)')}
-function hoy(){alert('Hoy es 11 de Diciembre de 2026')}
+async function createProfile(){
+  let name=document.getElementById('newName').value.trim(), email=document.getElementById('newEmail').value.trim(), pass=document.getElementById('newPass').value, secret=document.getElementById('newSecret').value.trim();
+  if(!name||!email||!pass) return alert('Completa nombre, email y contraseña');
+  if(DB.profiles.find(p=>p.email===email)) return alert('Ese email ya existe');
+  let newP={id:Date.now().toString(),name,email,passHash:await hash(pass),secret:secret.toLowerCase(),theme:'emerald',font:"'Inter',sans-serif",size:'16px',movs:[],pagos:[],deudas:[]};
+  DB.profiles.push(newP); DB.current=newP.id; save(); enterApp(newP);
+}
+async function loginPrompt(i){
+  let p=DB.profiles[i]; let pass=prompt(`Contraseña para ${p.name}:`); if(pass===null) return;
+  if(await hash(pass)===p.passHash){DB.current=p.id;save();enterApp(p)} else {
+    if(confirm('Contraseña incorrecta. ¿Olvidaste tu contraseña? Te pregunto tu respuesta secreta.')){let s=prompt('¿Nombre de tu mascota?'); if(s && s.toLowerCase()===p.secret){let np=prompt('Nueva contraseña:'); if(np){p.passHash=await hash(np);save();alert('Contraseña actualizada. Entra de nuevo.')}} else alert('Respuesta incorrecta')}
+  }
+}
+function enterApp(p){currentProfile=p; document.getElementById('authView').style.display='none'; document.getElementById('appView').style.display='block'; document.getElementById('bottomNav').style.display='flex'; document.getElementById('welcome').textContent='Hola, '+p.name.split(' ')[0]; applyTheme(); render(); document.getElementById('fecha').value=new Date().toISOString().slice(0,10)}
+function logout(){DB.current=null;save();location.reload()}
+function showTab(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById('tab-'+id).classList.add('active'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active')}
+function addMov(){
+  let tipo=document.getElementById('tipo').value, desc=document.getElementById('desc').value.trim(), monto=parseInt(document.getElementById('monto').value||0), cat=document.getElementById('cat').value, fecha=document.getElementById('fecha').value||new Date().toISOString().slice(0,10);
+  if(!desc||!monto) return alert('Escribe descripción y monto');
+  currentProfile.movs.push({id:Date.now(),tipo,desc,monto,cat,fecha}); save(); document.getElementById('desc').value=''; document.getElementById('monto').value=''; render();
+}
+function addPago(){
+  let nombre=document.getElementById('pagoNombre').value.trim(), monto=parseInt(document.getElementById('pagoMonto').value||0), vence=document.getElementById('pagoVence').value, estado=document.getElementById('pagoEstado').value;
+  if(!nombre||!monto) return alert('Completa pago y valor');
+  currentProfile.pagos.push({id:Date.now(),nombre,monto,vence,estado}); save(); render();
+}
+function addDeuda(){
+  let acreedor=document.getElementById('deudaAcreedor').value.trim(), total=parseInt(document.getElementById('deudaTotal').value||0), saldo=parseInt(document.getElementById('deudaSaldo').value||0);
+  if(!acreedor||!total) return alert('Completa acreedor y valor');
+  currentProfile.deudas.push({id:Date.now(),acreedor,total,saldo}); save(); render();
+}
+function delMov(id){if(!confirm('¿Eliminar este movimiento?'))return; currentProfile.movs=currentProfile.movs.filter(m=>m.id!==id); save(); render()}
+function delPago(id){if(!confirm('¿Eliminar este pago?'))return; currentProfile.pagos=currentProfile.pagos.filter(m=>m.id!==id); save(); render()}
+function delDeuda(id){if(!confirm('¿Eliminar esta deuda?'))return; currentProfile.deudas=currentProfile.deudas.filter(m=>m.id!==id); save(); render()}
+function togglePago(id){let p=currentProfile.pagos.find(x=>x.id===id); p.estado=p.estado==='pagado'?'pendiente':'pagado'; save(); render()}
+function editMov(id){let m=currentProfile.movs.find(x=>x.id===id); let nuevo=prompt('Nuevo monto para '+m.desc, m.monto); if(nuevo){m.monto=parseInt(nuevo); save(); render()}}
 function render(){
-  let ing=datos.filter(d=>d.tipo=='ingreso').reduce((a,b)=>a+b.monto,0);
-  let gas=datos.filter(d=>d.tipo=='gasto').reduce((a,b)=>a+b.monto,0);
+  let ing=currentProfile.movs.filter(m=>m.tipo==='ingreso').reduce((a,b)=>a+b.monto,0);
+  let gas=currentProfile.movs.filter(m=>m.tipo==='gasto').reduce((a,b)=>a+b.monto,0);
+  let pagPen=currentProfile.pagos.filter(p=>p.estado==='pendiente').reduce((a,b)=>a+b.monto,0);
+  let deuPen=currentProfile.deudas.reduce((a,b)=>a+b.saldo,0);
   let bal=ing-gas;
-  document.getElementById('ing').textContent=fmt(ing);document.getElementById('gas').textContent=fmt(gas);document.getElementById('balance').textContent=fmt(bal);
+  document.getElementById('ing').textContent=fmt(ing); document.getElementById('gas').textContent=fmt(gas); document.getElementById('pagPen').textContent=fmt(pagPen); document.getElementById('deuPen').textContent=fmt(deuPen);
+  document.getElementById('balance').textContent=fmt(bal);
   document.getElementById('ahorro').textContent=bal>0?'$'+fmt(bal):'—';
-  document.getElementById('ahorroTxt').textContent=ing>0?'Ahorro positivo este periodo':'Sin ingresos recibidos';
-  document.getElementById('estadoBalance').textContent=datos.length?datos.length+' movimientos registrados':'Sin movimientos todavía';
-  document.getElementById('donutVal').textContent='$'+fmt(gas);
-  if(presupuesto>0){document.getElementById('presuVal').textContent='$'+fmt(presupuesto);let pct=Math.min(100,Math.round(gas/presupuesto*100));document.getElementById('presuUsado').textContent=pct+'%';document.getElementById('presuTxt').textContent='Te quedan $'+fmt(Math.max(0,presupuesto-gas))+' del presupuesto';document.getElementById('prog').style.width=pct+'%';document.getElementById('prog2').style.width=pct+'%';document.getElementById('preInfo').textContent='Has usado '+pct+'% de $'+fmt(presupuesto);}
-  // tabla
-  document.getElementById('tabla').innerHTML=datos.map(d=>`<tr><td>${d.desc}</td><td>${d.cat}</td><td>${d.tipo=='ingreso'?'🟢 Ingreso':'🔴 Gasto'}</td><td style="text-align:right;color:${d.tipo=='ingreso'?'#10D48E':'#fff'}">${d.tipo=='ingreso'?'+':'-'}$${fmt(d.monto)}</td></tr>`).join('')||'<tr><td colspan=4 style="text-align:center;color:#9BA9A3">Sin movimientos</td></tr>';
-  document.getElementById('movList').innerHTML=datos.length?datos.map(d=>`${d.fecha} - ${d.desc} - ${d.tipo} $${fmt(d.monto)}<br>`).join(''):'Sin movimientos todavía.';
-  // barras demo
-  let barsHtml=meses.map((m,i)=>{let v=i==5?ing:Math.max(0,ing*(0.2+Math.random()*0.3));let g=i==5?gas:Math.max(0,gas*(0.2+Math.random()*0.3));let h=Math.max(5,Math.min(100,v/ (ing||1)*100));let hg=Math.max(5,Math.min(100,g/(gas||1)*100));return `<div class="bar-wrap"><div style="display:flex;gap:3px;align-items:flex-end;justify-content:center;height:90px"><div class="bar" style="width:14px;height:${h}%;background:#10D48E"></div><div class="bar" style="width:14px;height:${hg}%;background:#FF5C5C"></div></div><span>${m}</span></div>`}).join('');
-  document.getElementById('bars').innerHTML=barsHtml;document.getElementById('evol').innerHTML=barsHtml;document.getElementById('ahorroEvol').innerHTML=barsHtml;
-  if(datos.length) document.getElementById('emptyBars').style.display='none';
-  // leyenda categorias
-  let cats={};datos.filter(d=>d.tipo=='gasto').forEach(d=>cats[d.cat]=(cats[d.cat]||0)+d.monto);
-  document.getElementById('legend').innerHTML=Object.keys(cats).length?Object.keys(cats).map(c=>`• ${c}: $${fmt(cats[c])}`).join('<br>'):'• Sin gastos en este periodo.';
-  document.getElementById('analisisTxt').innerHTML=datos.length?`Tienes ${datos.length} movimientos. Tu gasto total es $${fmt(gas)} y tu ingreso $${fmt(ing)}. Tu categoría más fuerte es ${Object.keys(cats)[0]||'N/A'}.`:'Agrega movimientos para ver tu análisis.';
-  // donut
-  let pctCat=gas>0?100:0;document.querySelector('.donut').style.background=`conic-gradient(#10D48E 0 ${pctCat}%, #222E29 0 100%)`;
+  document.getElementById('ahorroTxt').textContent=ing>0?`Ahorraste ${ing?Math.max(0,Math.round(bal/ing*100)):0}% de tus ingresos`:'Sin ingresos';
+  document.getElementById('estado').textContent=currentProfile.movs.length?currentProfile.movs.length+' movimientos':'Sin movimientos';
+  document.getElementById('ingCount').textContent=currentProfile.movs.filter(m=>m.tipo==='ingreso').length+' registros';
+  document.getElementById('gasCount').textContent=currentProfile.movs.filter(m=>m.tipo==='gasto').length+' registros';
+  document.getElementById('pagPenCount').textContent=currentProfile.pagos.filter(p=>p.estado==='pendiente').length+' pendientes';
+  document.getElementById('deuPenCount').textContent=currentProfile.deudas.length+' deudas';
+  document.getElementById('progAhorro').style.width=(ing?Math.max(0,Math.min(100,bal/ing*100)):0)+'%';
+  document.getElementById('tablaMov').innerHTML=currentProfile.movs.slice().reverse().map(m=>`<tr><td>${m.fecha}</td><td>${m.desc}</td><td>${m.cat}</td><td style="text-align:right;color:${m.tipo==='ingreso'?'var(--pri)':'var(--text)'}">${m.tipo==='ingreso'?'+':'-'}$${fmt(m.monto)}</td><td style="text-align:right"><button class="btn2" onclick="editMov(${m.id})">Editar</button> <button class="btn-danger" onclick="delMov(${m.id})">X</button></td></tr>`).join('')||'<tr><td colspan=5 style="text-align:center;color:var(--muted)">Sin movimientos. Agrega el primero arriba.</td></tr>';
+  document.getElementById('tablaPagos').innerHTML=currentProfile.pagos.map(p=>`<tr><td>${p.nombre}</td><td>${p.vence||'Sin fecha'}</td><td><button class="btn2" onclick="togglePago(${p.id})">${p.estado==='pagado'?'✅ Pagado':'⏳ Pendiente'}</button></td><td style="text-align:right">$${fmt(p.monto)}</td><td><button class="btn-danger" onclick="delPago(${p.id})">X</button></td></tr>`).join('')||'<tr><td colspan=5 style="text-align:center;color:var(--muted)">Sin pagos.</td></tr>';
+  document.getElementById('tablaDeudas').innerHTML=currentProfile.deudas.map(d=>{let pct=Math.round((1-d.saldo/d.total)*100); return `<tr><td>${d.acreedor}</td><td>$${fmt(d.saldo)} de $${fmt(d.total)}</td><td><div class="progress"><i style="width:${pct}%"></i></div>${pct}% pagado</td><td><button class="btn-danger" onclick="delDeuda(${d.id})">X</button></td></tr>`}).join('')||'<tr><td colspan=4 style="text-align:center;color:var(--muted)">Sin deudas. ¡Excelente!</td></tr>';
+  let cats={}; currentProfile.movs.filter(m=>m.tipo==='gasto').forEach(m=>cats[m.cat]=(cats[m.cat]||0)+m.monto);
+  let max=Math.max(...Object.values(cats),1);
+  document.getElementById('catLegend').textContent=Object.keys(cats).length?`Tu categoría #1 es ${Object.entries(cats).sort((a,b)=>b[1]-a[1])[0][0]}`:'Sin gastos todavía';
+  document.getElementById('catBars').innerHTML=Object.entries(cats).map(([c,v])=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${c}</span><b>$${fmt(v)}</b></div><div class="progress"><i style="width:${v/max*100}%"></i></div></div>`).join('');
 }
-render();
+function setTheme(t,el){document.body.setAttribute('data-theme',t); currentProfile.theme=t; save(); document.querySelectorAll('.theme').forEach(x=>x.classList.remove('sel')); if(el) el.classList.add('sel'); document.querySelector('meta[name="theme-color"]').setAttribute('content', t==='white'?'#FFFFFF':'#10D48E')}
+function applyTheme(){if(!currentProfile) return; document.body.setAttribute('data-theme',currentProfile.theme||'emerald'); document.body.style.fontFamily=currentProfile.font; document.body.style.fontSize=currentProfile.size}
+function setFont(){currentProfile.font=document.getElementById('fontSel').value; save(); applyTheme()}
+function setSize(){currentProfile.size=document.getElementById('sizeSel').value; save(); applyTheme()}
+function toggleEffects(){document.body.style.transition=document.body.style.transition?'':'all .3s'; alert('Efectos activados / desactivados para tu perfil')}
+function resetTheme(){currentProfile.theme='emerald'; currentProfile.font="'Inter',sans-serif"; currentProfile.size='16px'; save(); applyTheme(); alert('Configuración restaurada')}
+function exportData(){let blob=new Blob([JSON.stringify(currentProfile,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-'+currentProfile.name+'.json'; a.click()}
+function importData(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{try{let d=JSON.parse(r.result); if(!d.name) throw 0; let idx=DB.profiles.findIndex(p=>p.id===currentProfile.id); DB.profiles[idx]=d; currentProfile=d; save(); applyTheme(); render(); alert('Backup importado')}catch{alert('Archivo no válido')}}; r.readAsText(f)}
+function clearProfile(){currentProfile.movs=[]; currentProfile.pagos=[]; currentProfile.deudas=[]; save(); render()}
+renderProfiles();
+if(DB.current){let p=DB.profiles.find(x=>x.id===DB.current); if(p) enterApp(p)}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 </script>
 </body>
 </html>
