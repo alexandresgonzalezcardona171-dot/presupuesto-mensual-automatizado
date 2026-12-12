@@ -304,6 +304,7 @@ function clearProfile(){currentProfile.movs=[]; currentProfile.pagos=[]; current
 renderProfiles();
 if(DB.current){let p=DB.profiles.find(x=>x.id===DB.current); if(p) enterApp(p)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+
 // ===== FIX GOOGLE CALENDAR - ESTO FALTABA =====
 function saveGoogleId(){
   let id = document.getElementById('googleClientId').value.trim();
@@ -381,6 +382,7 @@ async function listGoogleEvents(token){
 
 // Cargar ID guardado cuando abre la app
 setTimeout(loadGoogleId, 800);
+  
 </script>
 </body>
 </html>
