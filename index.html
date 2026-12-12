@@ -426,7 +426,29 @@ async function listGoogleEvents(token){
   }catch(e){ console.log(e); }
 }
 
-// Cargar ID guardado cuando abre la app
+// ===== MODULO 3A V2 - REEMPLAZO FORZADO =====
+async function syncToGoogle(){
+  try{
+    let token = localStorage.getItem('PLM_GOOGLE_TOKEN');
+    console.log('Token:', token ? 'SI HAY' : 'NO HAY');
+    if(!token){ alert('Primero dale a Conectar con Google. Tu token se venció, es normal.'); return; }
+    console.log('Pagos:', currentProfile.pagos);
+    if(!currentProfile.pagos || !currentProfile.pagos.length){ alert('No tienes pagos. Ve a pestaña Pagos y crea uno: Ej Arriendo 800000, Pendiente, Fecha mañana'); return; }
+    let pendientes = currentProfile.pagos.filter(p=>p.estado==='pendiente');
+    if(!pendientes.length){ alert('Todos tus pagos están en Pagado. Cambia uno a Pendiente para probar.'); return; }
+    alert('Voy a enviar ' + pendientes.length + ' pago(s) a Google. Dale Aceptar y revisa tu Calendar.');
+    for(let p of pendientes){
+      let fecha = p.vence || new Date(Date.now()+86400000).toISOString().slice(0,10);
+      let event = { summary: '🧾 PAGO: ' + p.nombre + ' - $' + p.monto.toLocaleString('es-CO'), description: 'Desde Life Manager Pro', start: { date: fecha, timeZone: 'America/Bogota' }, end: { date: fecha, timeZone: 'America/Bogota' } };
+      let res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events', { method:'POST', headers:{ Authorization:'Bearer '+token, 'Content-Type':'application/json' }, body: JSON.stringify(event) });
+      console.log('Respuesta Google:', res.status);
+      if(!res.ok){ alert('Google dijo error ' + res.status + '. Vuelve a darle a Conectar con Google para renovar token y prueba de nuevo.'); return; }
+    }
+    alert('✅ LISTO! Revisa tu Google Calendar, ya debe estar el pago.');
+    document.getElementById('googleStatus').textContent = 'Estado: ✅ Pagos enviados';
+  }catch(e){ alert('Error: ' + e.message); console.log(e); }
+}
+  // Cargar ID guardado cuando abre la app
 setTimeout(loadGoogleId, 800);
   
 </script>
