@@ -169,83 +169,7 @@ input[type=file]{color:var(--muted)}
 
 <div class="bottomnav" id="bottomNav" style="display:none"><button class="active">🏠 Inicio</button><button onclick="showTab('finanzas',document.querySelectorAll('.tabs button')[0])">💰 Finanzas</button><button onclick="showTab('pagos',document.querySelectorAll('.tabs button')[1])">🧾 Pagos</button><button onclick="showTab('perso',document.querySelectorAll('.tabs button')[3])">🎨 Temas</button></div>
 
-// ===== FIX GOOGLE CALENDAR - ESTO FALTABA =====
-function saveGoogleId(){
-  let id = document.getElementById('googleClientId').value.trim();
-  console.log('Intentando guardar:', id);
-  if(!id){ alert('Pega primero tu Client ID, está vacío'); return; }
-  if(!id.includes('apps.googleusercontent.com')){ alert('Ese no parece un Client ID. Debe terminar en apps.googleusercontent.com'); return; }
-  localStorage.setItem('PLM_GOOGLE_CLIENT_ID', id);
-  document.getElementById('googleStatus').textContent = 'Estado: ID guardado ✅ - ' + id.substring(0, 20) + '...';
-  alert('✅ ID guardado correctamente. Ahora dale a Conectar con Google');
-}
-
-function loadGoogleId(){
-  let saved = localStorage.getItem('PLM_GOOGLE_CLIENT_ID');
-  if(saved){
-    let input = document.getElementById('googleClientId');
-    if(input) input.value = saved;
-    let st = document.getElementById('googleStatus');
-    if(st) st.textContent = 'Estado: ID cargado ✅ - Listo para conectar';
-  }
-}
-
-function connectGoogle(){
-  let id = localStorage.getItem('PLM_GOOGLE_CLIENT_ID') || document.getElementById('googleClientId').value.trim();
-  if(!id){ alert('Primero guarda tu Client ID'); return; }
-  // Guardamos por si no le dio a Guardar
-  localStorage.setItem('PLM_GOOGLE_CLIENT_ID', id);
-  document.getElementById('googleStatus').textContent = 'Estado: Conectando... abre la ventana de Google';
-  // Carga el sistema de Google
-  let script = document.createElement('script');
-  script.src = 'https://accounts.google.com/gsi/client';
-  script.onload = () => {
-    try {
-      const client = google.accounts.oauth2.initTokenClient({
-        client_id: id,
-        scope: 'https://www.googleapis.com/auth/calendar.events',
-        callback: (resp) => {
-          if(resp.access_token){
-            localStorage.setItem('PLM_GOOGLE_TOKEN', resp.access_token);
-            document.getElementById('googleStatus').textContent = 'Estado: ✅ CONECTADO con Google';
-            alert('✅ Conectado con Google Calendar!');
-            listGoogleEvents(resp.access_token);
-          } else {
-            alert('No se pudo conectar. Revisa que tu origen en Google Cloud sea https://' + location.hostname);
-          }
-        },
-      });
-      client.requestAccessToken();
-    } catch(e){ alert('Error: ' + e.message + '. ¿Pusiste bien el Client ID en Google Cloud?'); }
-  };
-  document.head.appendChild(script);
-}
-
-function disconnectGoogle(){
-  localStorage.removeItem('PLM_GOOGLE_TOKEN');
-  document.getElementById('googleStatus').textContent = 'Estado: Desconectado';
-  alert('Desconectado');
-}
-
-function syncToGoogle(){
-  let token = localStorage.getItem('PLM_GOOGLE_TOKEN');
-  if(!token) return alert('Primero dale a Conectar con Google');
-  alert('Función de enviar pagos: Ya estás conectado. En el Módulo 3 te activo el envío automático. Por ahora la conexión ya funciona.');
-}
-
-async function listGoogleEvents(token){
-  try{
-    let res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=10&singleEvents=true&orderBy=startTime&timeMin='+new Date().toISOString(), {headers:{Authorization:'Bearer '+token}});
-    let data = await res.json();
-    let html = '<h4>Próximos eventos de tu Google Calendar:</h4>';
-    if(!data.items || !data.items.length) html += '<p>No tienes eventos próximos</p>';
-    else data.items.forEach(ev=>{ html += `<div style="padding:8px;border-bottom:1px solid var(--line)">${ev.summary||'Sin título'} - ${ev.start?.dateTime||ev.start?.date}</div>` });
-    document.getElementById('googleEvents').innerHTML = html;
-  }catch(e){ console.log(e); }
-}
-
-// Cargar ID guardado cuando abre la app
-setTimeout(loadGoogleId, 800);<script>
+<script>
 let DB = JSON.parse(localStorage.getItem('PLM_DB')||'{"profiles":[],"current":null}');
 let currentProfile = null;
 async function hash(t){const b=new TextEncoder().encode(t);const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -380,6 +304,83 @@ function clearProfile(){currentProfile.movs=[]; currentProfile.pagos=[]; current
 renderProfiles();
 if(DB.current){let p=DB.profiles.find(x=>x.id===DB.current); if(p) enterApp(p)}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+// ===== FIX GOOGLE CALENDAR - ESTO FALTABA =====
+function saveGoogleId(){
+  let id = document.getElementById('googleClientId').value.trim();
+  console.log('Intentando guardar:', id);
+  if(!id){ alert('Pega primero tu Client ID, está vacío'); return; }
+  if(!id.includes('apps.googleusercontent.com')){ alert('Ese no parece un Client ID. Debe terminar en apps.googleusercontent.com'); return; }
+  localStorage.setItem('PLM_GOOGLE_CLIENT_ID', id);
+  document.getElementById('googleStatus').textContent = 'Estado: ID guardado ✅ - ' + id.substring(0, 20) + '...';
+  alert('✅ ID guardado correctamente. Ahora dale a Conectar con Google');
+}
+
+function loadGoogleId(){
+  let saved = localStorage.getItem('PLM_GOOGLE_CLIENT_ID');
+  if(saved){
+    let input = document.getElementById('googleClientId');
+    if(input) input.value = saved;
+    let st = document.getElementById('googleStatus');
+    if(st) st.textContent = 'Estado: ID cargado ✅ - Listo para conectar';
+  }
+}
+
+function connectGoogle(){
+  let id = localStorage.getItem('PLM_GOOGLE_CLIENT_ID') || document.getElementById('googleClientId').value.trim();
+  if(!id){ alert('Primero guarda tu Client ID'); return; }
+  // Guardamos por si no le dio a Guardar
+  localStorage.setItem('PLM_GOOGLE_CLIENT_ID', id);
+  document.getElementById('googleStatus').textContent = 'Estado: Conectando... abre la ventana de Google';
+  // Carga el sistema de Google
+  let script = document.createElement('script');
+  script.src = 'https://accounts.google.com/gsi/client';
+  script.onload = () => {
+    try {
+      const client = google.accounts.oauth2.initTokenClient({
+        client_id: id,
+        scope: 'https://www.googleapis.com/auth/calendar.events',
+        callback: (resp) => {
+          if(resp.access_token){
+            localStorage.setItem('PLM_GOOGLE_TOKEN', resp.access_token);
+            document.getElementById('googleStatus').textContent = 'Estado: ✅ CONECTADO con Google';
+            alert('✅ Conectado con Google Calendar!');
+            listGoogleEvents(resp.access_token);
+          } else {
+            alert('No se pudo conectar. Revisa que tu origen en Google Cloud sea https://' + location.hostname);
+          }
+        },
+      });
+      client.requestAccessToken();
+    } catch(e){ alert('Error: ' + e.message + '. ¿Pusiste bien el Client ID en Google Cloud?'); }
+  };
+  document.head.appendChild(script);
+}
+
+function disconnectGoogle(){
+  localStorage.removeItem('PLM_GOOGLE_TOKEN');
+  document.getElementById('googleStatus').textContent = 'Estado: Desconectado';
+  alert('Desconectado');
+}
+
+function syncToGoogle(){
+  let token = localStorage.getItem('PLM_GOOGLE_TOKEN');
+  if(!token) return alert('Primero dale a Conectar con Google');
+  alert('Función de enviar pagos: Ya estás conectado. En el Módulo 3 te activo el envío automático. Por ahora la conexión ya funciona.');
+}
+
+async function listGoogleEvents(token){
+  try{
+    let res = await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events?maxResults=10&singleEvents=true&orderBy=startTime&timeMin='+new Date().toISOString(), {headers:{Authorization:'Bearer '+token}});
+    let data = await res.json();
+    let html = '<h4>Próximos eventos de tu Google Calendar:</h4>';
+    if(!data.items || !data.items.length) html += '<p>No tienes eventos próximos</p>';
+    else data.items.forEach(ev=>{ html += `<div style="padding:8px;border-bottom:1px solid var(--line)">${ev.summary||'Sin título'} - ${ev.start?.dateTime||ev.start?.date}</div>` });
+    document.getElementById('googleEvents').innerHTML = html;
+  }catch(e){ console.log(e); }
+}
+
+// Cargar ID guardado cuando abre la app
+setTimeout(loadGoogleId, 800);
 </script>
 </body>
 </html>
