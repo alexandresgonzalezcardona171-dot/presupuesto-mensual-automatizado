@@ -67,7 +67,39 @@ let P=JSON.parse(localStorage.getItem('PLM_DATA')||'{"name":"Alex","movs":[],"pa
 let mesActual=new Date(); mesActual.setDate(1);
 function goFloat(id,btn){if(btn){btn.classList.add('pulsing');setTimeout(()=>btn.classList.remove('pulsing'),600)}document.querySelectorAll('.floatItem').forEach(b=>b.classList.remove('on'));let target=document.querySelector(`.floatItem[data-tab="${id}"]`);if(target)target.classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));let el=document.getElementById(id);if(el)el.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});render();if(id==='calendario')renderCal();if(id==='informes')renderInformePreview()}
 function setThemeDot(t,el){document.querySelectorAll('.themeDot').forEach(d=>d.classList.remove('on'));if(el)el.classList.add('on');setThemeFull(t)}
-function setThemeFull(t){let m={emerald:['#00E5A0','rgba(0,229,160,.45)'],lime:['#E8FF4D','rgba(232,255,77,.45)'],gold:['#FFD700','rgba(255,215,0,.45)'],violet:['#A78BFA','rgba(167,139,250,.45)'],arctic:['#0F172A','rgba(15,23,42,.25)'],neon:['#00F0FF','rgba(0,240,255,.45)'],obsidian:['#00E5A0','rgba(0,229,160,.45)'],light:['#0F172A','rgba(15,23,42,.25)']};let c=m[t]||m.emerald;document.documentElement.style.setProperty('--acc',c[0]);document.documentElement.style.setProperty('--accGlow',c[1]);localStorage.setItem('PLM_FLOAT_THEME',t);showToast('Tema '+t+' aplicado ✨')}
+function setThemeFull(t){
+  // 8 temas completos - cambia fondo, tarjetas, acento y glow
+  let themes = {
+    emerald:   {bg:'#0A0B0E', card:'#13161B', card2:'#1A1E25', txt:'#F2F3F5', mut:'#9AA3B2', acc:'#00E5A0', glow:'rgba(0,229,160,.45)'},
+    lime:      {bg:'#0E1206', card:'#1A1F0A', card2:'#232A10', txt:'#F7FFE0', mut:'#B8C49A', acc:'#E8FF4D', glow:'rgba(232,255,77,.45)'},
+    gold:      {bg:'#14100A', card:'#1E180F', card2:'#2A2214', txt:'#FFF8E7', mut:'#C4B896', acc:'#FFD700', glow:'rgba(255,215,0,.45)'},
+    violet:    {bg:'#0F0A1A', card:'#1A1030', card2:'#241744', txt:'#F5F0FF', mut:'#B8A8E0', acc:'#A78BFA', glow:'rgba(167,139,250,.45)'},
+    arctic:    {bg:'#F6F7F9', card:'#FFFFFF', card2:'#EEF1F4', txt:'#0F172A', mut:'#64748B', acc:'#0F172A', glow:'rgba(15,23,42,.25)'},
+    neon:      {bg:'#08001A', card:'#120A2E', card2:'#1D1150', txt:'#EAFBFF', mut:'#9A8AC8', acc:'#00F0FF', glow:'rgba(0,240,255,.45)'},
+    obsidian:  {bg:'#0B0D10', card:'#13161B', card2:'#1A1E25', txt:'#F4F5F7', mut:'#9AA3B2', acc:'#E8FF4D', glow:'rgba(232,255,77,.45)'},
+    light:     {bg:'#F6F7F9', card:'#FFFFFF', card2:'#EEF1F4', txt:'#0F172A', mut:'#64748B', acc:'#3B82F6', glow:'rgba(59,130,246,.3)'}
+  };
+  let c = themes[t] || themes.emerald;
+  let r = document.documentElement.style;
+  r.setProperty('--acc', c.acc);
+  r.setProperty('--accGlow', c.glow);
+  document.body.style.background = c.bg;
+  document.body.style.color = c.txt;
+  // Cambia todas las tarjetas, modales y fondos
+  document.querySelectorAll('.card, .modalBox, .aiBox, .search, .iconBtn, .floatItem').forEach(el => {
+    if(el.classList.contains('floatItem') && !el.classList.contains('on')) {
+      el.style.background = 'rgba(19,22,27,.72)';
+    } else if(!el.classList.contains('floatItem')) {
+      el.style.background = c.card;
+      el.style.color = c.txt;
+    }
+  });
+  document.querySelectorAll('.card2, .calDay').forEach(el => { el.style.background = c.card2; });
+  // Cambia el color de los textos grises
+  document.querySelectorAll('.sub, .crumb, .card p').forEach(el => { el.style.color = c.mut; });
+  localStorage.setItem('PLM_FLOAT_THEME', t);
+  showToast('Tema ' + t + ' aplicado ✨ - Fondo, tarjetas y botones cambiados');
+}
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 function openModal(tipo){document.getElementById('modal').classList.add('open');if(tipo)document.getElementById('mTipo').value=tipo;document.getElementById('mFecha').value=new Date().toISOString().slice(0,10);setTimeout(()=>document.getElementById('mDesc').focus(),100)}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
