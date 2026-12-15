@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life Manager PRO Premium</title><style>body{margin:0;font-family:Arial;background:#0B0D12;color:#fff}header{padding:16px;display:flex;justify-content:space-between;background:rgba(0,0,0,.5)} .logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,#10D48E,#00BFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent} .hero{margin:16px;padding:24px;border-radius:24px;background:linear-gradient(135deg,#10D48E,#00BFFF);color:#000}.hero .big{font-size:40px;font-weight:800} .wrap{padding:0 16px 40px;max-width:900px;margin:auto} .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:16px;margin:12px 0} input,select{width:100%;padding:12px;margin:6px 0;background:#000;border:1px solid #333;color:#fff;border-radius:12px} .btn{background:linear-gradient(135deg,#10D48E,#00BFFF);border:none;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer} .btn2{background:#222;color:#fff;border:1px solid #444;padding:10px 14px;border-radius:12px;cursor:pointer} nav{display:flex;gap:8px;overflow-x:auto;padding:10px} nav button{padding:10px 14px;border-radius:999px;border:1px solid #444;background:#222;color:#fff;cursor:pointer} nav button.on{background:#10D48E;color:#000} .tab{display:none} .tab.on{display:block} table{width:100%} th,td{padding:8px;border-bottom:1px solid #333;text-align:left} .dot{width:28px;height:28px;border-radius:50%;border:2px solid #fff;cursor:pointer}</style></head><body>
 <header><div class="logo">✨ Life Manager PRO</div><div style="display:flex;gap:6px"><div class="dot" style="background:linear-gradient(135deg,#10D48E,#00BFFF)" onclick="document.body.style.setProperty('--x',1);location.reload()"></div><div class="dot" style="background:linear-gradient(135deg,#FFD700,#FF6B00)" onclick="alert('Paleta Oro activada en la version completa')"></div></div></header>
 <div class="wrap"><div class="hero"><p>Hola, <span id="pName">Alex</span></p><h1 style="margin:0">Tu dinero, en orden y con estilo.</h1><div class="big" id="balance">$0</div><p id="ingGas"></p></div>
-<nav><button class="on" onclick="showTab('finanzas',this)">💰 Finanzas</button><button onclick="showTab('pagos',this)">🧾 Pagos</button><button onclick="showTab('deudas',this)">💳 Deudas</button><button onclick="showTab('calendario',this)">📅 Calendario</button><button onclick="showTab('google',this)">🔵 Google</button><button onclick="showTab('perfil',this)">👤 Perfil</button></nav>
 <div id="finanzas" class="tab on"><div class="card"><h3>Nuevo Movimiento</h3><input id="mDesc" placeholder="Ej: Salario"><input id="mMonto" type="number" placeholder="Monto"><select id="mTipo"><option value="ingreso">Ingreso</option><option value="gasto">Gasto</option></select><button class="btn" onclick="addMov()">Agregar ✨</button></div><div class="card"><button class="btn" onclick="generarInformePDF()">📄 Informe PDF</button> <button class="btn2" onclick="generarInformeWhatsApp()">💬 WhatsApp</button><table><thead><tr><th>Desc</th><th>Monto</th><th></th></tr></thead><tbody id="movList"></tbody></table></div></div>
 <div id="pagos" class="tab"><div class="card"><h3>Pagos</h3><input id="pNombre" placeholder="Ej: Arriendo"><input id="pMonto" type="number" placeholder="Monto"><input id="pVence" type="date"><select id="pEstado"><option value="pendiente">Pendiente</option><option value="pagado">Pagado</option></select><button class="btn" onclick="addPago()">+ Agregar Pago</button></div><div class="card"><table><tbody id="pagosList"></tbody></table></div></div>
 <div id="deudas" class="tab"><div class="card"><h3>Deudas</h3><input id="dNombre" placeholder="Ej: Tarjeta"><input id="dSaldo" type="number" placeholder="Saldo"><button class="btn" onclick="addDeuda()">+ Agregar</button></div><div class="card"><table><tbody id="deudasList"></tbody></table></div></div>
@@ -24,5 +23,41 @@ function generarInformeWhatsApp(){let ing=P.movs.filter(m=>m.tipo==='ingreso').r
 function saveGoogleId(){let id=document.getElementById('googleClientId').value.trim();if(!id)return alert('Pega ID');localStorage.setItem('PLM_GOOGLE_CLIENT_ID',id);document.getElementById('googleStatus').textContent='ID guardado ✅';alert('Guardado')}
 function connectGoogle(){let id=localStorage.getItem('PLM_GOOGLE_CLIENT_ID')||document.getElementById('googleClientId').value.trim();if(!id)return alert('Guarda ID');let s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>{const c=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/calendar.events',callback:(r)=>{if(r.access_token){localStorage.setItem('PLM_GOOGLE_TOKEN',r.access_token);document.getElementById('googleStatus').textContent='✅ CONECTADO';alert('Conectado!')}}});c.requestAccessToken()};document.head.appendChild(s)}
 async function syncToGoogle(){let t=localStorage.getItem('PLM_GOOGLE_TOKEN');if(!t)return alert('Conecta Google');let pend=P.pagos.filter(p=>p.estado==='pendiente');if(!pend.length)return alert('No hay pendientes');for(let p of pend){let f=p.vence||new Date().toISOString().slice(0,10);await fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({summary:'PAGO: '+p.nombre+' $'+p.monto,start:{date:f},end:{date:f}})})}alert('✅ Enviados')}
-render();let sid=localStorage.getItem('PLM_GOOGLE_CLIENT_ID');if(sid)document.getElementById('googleClientId').value=sid;
+// ===== MENU LATERAL + PALETAS =====
+function toggleMenu(abrir){
+  document.getElementById('sidebar').style.left = abrir ? '0' : '-300px';
+  document.getElementById('overlay').style.display = abrir ? 'block' : 'none';
+  if(abrir){
+    let ing = P.movs.filter(m=>m.tipo==='ingreso').reduce((a,b)=>a+b.monto,0);
+    let gas = P.movs.filter(m=>m.tipo==='gasto').reduce((a,b)=>a+b.monto,0);
+    document.getElementById('balanceMenu').textContent = '$' + (ing-gas).toLocaleString('es-CO');
+    document.getElementById('pNameMenu').textContent = P.name;
+    document.getElementById('fechaMenu').textContent = new Date().toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+  }
+}
+function irA(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.menuBtn').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  toggleMenu(false);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function cambiarPaleta(t){
+  let colores = {
+    aurora: 'linear-gradient(135deg,#10D48E,#00BFFF)',
+    gold: 'linear-gradient(135deg,#FFD700,#FF6B00)',
+    emerald: 'linear-gradient(135deg,#00FFA3,#00C2FF)',
+    sunset: 'linear-gradient(135deg,#FF4D6D,#FF9A00)',
+    neon: 'linear-gradient(135deg,#B537F2,#00F0FF)'
+  };
+  // Cambia el Hero y los botones principales al color elegido
+  document.querySelectorAll('.hero, .btn').forEach(el => el.style.background = colores[t]);
+  document.querySelectorAll('.logo').forEach(el => el.style.background = colores[t]);
+  localStorage.setItem('PLM_PALETA', t);
+  // No cerramos el menú para que veas el cambio
+}
+// Cargar paleta guardada
+let paletaGuardada = localStorage.getItem('PLM_PALETA');
+if(paletaGuardada) setTimeout(()=>cambiarPaleta(paletaGuardada), 500);render();let sid=localStorage.getItem('PLM_GOOGLE_CLIENT_ID');if(sid)document.getElementById('googleClientId').value=sid;
 </script></body></html>
