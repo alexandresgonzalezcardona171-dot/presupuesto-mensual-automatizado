@@ -1,0 +1,14 @@
+{
+  "name": "Life Manager PRO",
+  "short_name": "Life Manager",
+  "description": "Tu dinero, pagos, calendario y Google Calendar en orden. SaaS Premium personal.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0B0E",
+  "theme_color": "#00E5A0",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "icon-192.png","sizes": "192x192","type": "image/png"},
+    {"src": "icon-512.png","sizes": "512x512","type": "image/png"}
+  ]
+}
